@@ -5,9 +5,48 @@
 
 The automation tower defense RTS, written in Java.
 
+This fork adds an optional in-game Copilot controller. It is a fork-specific
+feature and is not part of upstream Mindustry.
+
 _[Trello Board](https://trello.com/b/aE2tcUwF/mindustry-40-plans)_  
 _[Wiki](https://mindustrygame.github.io/wiki)_  
 _[Javadoc](https://mindustrygame.github.io/docs/)_ 
+
+## Copilot Controller
+
+The **AI Controller** is available from the main menu and the in-game pause
+menu. It provides:
+
+- **Custom instruction**: send a natural-language request with a compact
+  snapshot of the current world.
+- **Autopilot**: periodically inspect the world and suggest a small number of
+  economy and defense builds.
+
+The Android game does not embed the Copilot SDK or store GitHub credentials.
+It connects only to a companion listening at `127.0.0.1:8765`. The companion
+uses the official Copilot Java SDK and GitHub device sign-in; each player
+authorizes their own GitHub account. Prompts and game snapshots are sent to
+that account, and Copilot usage may count toward the account's plan.
+
+The companion can return at most three build actions per request and has no
+game or system tools. The game independently rejects actions that are invalid,
+locked, unaffordable, or requested during a network game. Autopilot can be
+stopped at any time.
+
+### Start the Companion
+
+See [`companion/README.md`](companion/README.md) for Termux/Ubuntu setup and
+the run command. Start the companion, copy its local access token into
+the AI Controller dialog, choose **Check companion**, then **Connect GitHub
+account**. Complete the device sign-in in the browser. The companion token is
+for the local game-to-service connection; it is not your GitHub token.
+
+### Fork Android Package
+
+The Android package ID is `io.anuke.mindustry.copilotbridge`, allowing the
+fork to be installed alongside the official game. The fork uses separate
+Android app data and does not automatically share saves or settings with the
+official installation.
 
 ## Contributing
 
@@ -46,6 +85,9 @@ Server builds are bundled with each released build (in Releases). If you'd rathe
 4. Set the `ANDROID_HOME` environment variable to point to your unzipped Android SDK directory.
 5. Enable developer mode on your device/emulator. If you are on testing on a phone you can follow [these instructions](https://developer.android.com/studio/command-line/adb#Enabling), otherwise you need to google how to enable your emulator's developer mode specifically.
 6. Run `gradlew android:assembleDebug` (or `./gradlew` if on linux/mac). This will create an unsigned APK in `android/build/outputs/apk`.
+
+The APK is labeled **Mindustry Copilot Bridge** and uses the fork-specific
+package ID described above.
 
 To debug the application on a connected device/emulator, run `gradlew android:installDebug android:run`.
 
