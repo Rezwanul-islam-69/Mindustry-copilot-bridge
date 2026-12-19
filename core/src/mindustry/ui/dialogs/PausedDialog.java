@@ -85,6 +85,8 @@ public class PausedDialog extends BaseDialog{
 
             cont.button("@back", Icon.left, this::hide).name("back");
             cont.button("@settings", Icon.settings, ui.settings::show).name("settings");
+            cont.button("@ai.controller", Icon.logic, ui.aiController::show).colspan(2).width(dw * 2 + 10f);
+            cont.row();
 
             if(!state.isCampaign() && !state.isEditor()){
                 cont.row();
@@ -119,6 +121,7 @@ public class PausedDialog extends BaseDialog{
             cont.defaults().size(130f).pad(5);
             cont.buttonRow("@back", Icon.play, this::hide);
             cont.buttonRow("@settings", Icon.settings, ui.settings::show);
+            cont.buttonRow("@ai.controller", Icon.logic, ui.aiController::show);
 
             if(!state.isCampaign() && !state.isEditor()){
                 cont.buttonRow("@save", Icon.save, save::show);

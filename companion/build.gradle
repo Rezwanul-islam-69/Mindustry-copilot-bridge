@@ -1,0 +1,29 @@
+plugins{
+    id 'application'
+}
+
+repositories{
+    mavenCentral()
+}
+
+dependencies{
+    implementation 'com.microsoft:copilot-sdk:2.0.16'
+    runtimeOnly 'com.microsoft:copilot-sdk-runtime:2.0.16:linux-arm64'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+java{
+    toolchain{
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+application{
+    mainClass = 'mindustry.companion.Main'
+}
+
+tasks.named('test'){
+    useJUnitPlatform()
+}

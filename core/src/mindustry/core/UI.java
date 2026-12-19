@@ -79,6 +79,7 @@ public class UI implements ApplicationListener, Loadable{
     public FullTextDialog fullText;
     public CampaignCompleteDialog campaignComplete;
     public CampaignRulesDialog campaignRules;
+    public AiControllerDialog aiController;
 
     public Cursor drillCursor, unloadCursor, targetCursor, repairCursor;
 
@@ -189,6 +190,8 @@ public class UI implements ApplicationListener, Loadable{
         hudGroup = new WidgetGroup();
 
         menufrag = new MenuFragment();
+        aiController = new AiControllerDialog();
+        menufrag.addButton("@ai.controller", Icon.logic, aiController::show);
         hudfrag = new HudFragment();
         hints = new HintsFragment();
         chatfrag = new ChatFragment();

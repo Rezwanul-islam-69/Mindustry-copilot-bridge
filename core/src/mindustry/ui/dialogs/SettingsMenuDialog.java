@@ -405,6 +405,7 @@ public class SettingsMenuDialog extends BaseDialog{
         game.checkPref("blockreplace", true);
         game.checkPref("conveyorpathfinding", true);
         game.checkPref("hints", true);
+        game.textPref("aiCompanionAddress", "127.0.0.1:8765");
 
         if(!mobile){
             game.checkPref("backgroundpause", true);
