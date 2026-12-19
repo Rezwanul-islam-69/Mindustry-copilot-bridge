@@ -109,6 +109,10 @@ android{
             shrinkResources = true
             proguardFiles("proguard-rules.pro")
         }
+        debug{
+            minifyEnabled = false
+            shrinkResources = false
+        }
     }
 
     if(project.hasProperty("RELEASE_STORE_FILE") || System.getenv("CI") == "true"){
