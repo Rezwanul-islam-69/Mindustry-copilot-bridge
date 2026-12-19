@@ -1,0 +1,42 @@
+name: Android APK
+
+on: [workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Mindustry-copilot-bridge
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Arc must sit next to the game repo; pin to the hash this fork expects.
+      - name: Fetch Arc (pinned)
+        run: |
+          HASH=$(grep '^archash=' Mindustry-copilot-bridge/gradle.properties | cut -d= -f2)
+          git clone https://github.com/Anuken/Arc Arc
+          git -C Arc checkout "$HASH"
+
+      - name: Install Android SDK pieces
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        working-directory: Mindustry-copilot-bridge
+        run: ./gradlew android:assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mindustry-copilot-bridge-debug-apk
+          path: Mindustry-copilot-bridge/android/build/outputs/apk/debug/*.apk
