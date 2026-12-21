@@ -35,6 +35,13 @@ public class AndroidLauncher extends AndroidApplication{
     Runnable permCallback;
 
     @Override
+    public void addListener(ApplicationListener listener){
+        synchronized(listeners){
+            listeners.add(listener);
+        }
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState){
         UncaughtExceptionHandler handler = Thread.getDefaultUncaughtExceptionHandler();
 
